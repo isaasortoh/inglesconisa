@@ -1,1 +1,17 @@
+<article class="card green">
+  <div class="week">Week 16 · New</div>
+  <h3>Conversation Lab</h3>
+  <p>
+    Choose a collaborator and practice real Tajín workplace conversations.
+    Listen, read, respond, record yourself, and try different CPG scenarios
+    at your own pace.
+  </p>
 
+  <div class="skills">
+    <span class="tag">CPG Conversations</span>
+    <span class="tag">Listening + Speaking</span>
+    <span class="tag">Real-World Practice</span>
+  </div>
+
+  <a class="btn" href="week16/">Start Week 16 →</a>
+</article>
