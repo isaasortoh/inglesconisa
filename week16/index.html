@@ -1,1 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inglés con Isa · Week 16 · Conversation Lab</title>
+<style>
+:root{--ink:#24342e;--sub:#657169;--red:#c73a33;--dark:#972b27;--green:#6b9940;--cream:#faf5ec;--line:#e5dfd3;--orange:#efb454;--radius:24px;--font:Arial,"Helvetica Neue",Helvetica,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--font);line-height:1.5}button,input,textarea,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.editor{position:sticky;top:0;z-index:500;background:white;border-bottom:1px solid var(--line);box-shadow:0 4px 15px #0001}.editor-top{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 14px}.editor-actions{display:flex;gap:7px;flex-wrap:wrap}.e-btn{border:0;border-radius:999px;padding:9px 13px;font-weight:900;background:#efe9df}.e-btn.dark{background:var(--dark);color:white}.e-btn.green{background:var(--green);color:white}.e-btn.red{background:var(--red);color:white}
+.theme{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding:9px 14px;background:#faf8f4;border-top:1px solid #eee}.theme label{font-size:10px;font-weight:900;text-transform:uppercase;color:var(--sub);display:flex;flex-direction:column;gap:4px}
+.drawer{position:fixed;right:0;top:0;bottom:0;width:min(560px,96vw);background:white;z-index:700;box-shadow:-10px 0 30px #0002;overflow:auto;padding:22px;transform:translateX(100%);transition:.2s}.drawer.open{transform:translateX(0)}.drawer-head{display:flex;justify-content:space-between;gap:10px;align-items:center}.editbox{border:1px solid var(--line);border-radius:15px;padding:14px;margin:12px 0;background:#fbf8f2}.editbox label{display:block;font-size:12px;font-weight:900;margin:9px 0 4px}.editbox input,.editbox textarea,.editbox select{width:100%;border:1px solid #d7cfc4;border-radius:9px;padding:9px}.editbox textarea{min-height:75px}
+.editing [data-editable]{outline:2px dashed var(--orange);outline-offset:3px}
+.shell{width:min(980px,calc(100% - 28px));margin:0 auto;padding:16px 0 70px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.back{font-weight:900;text-decoration:none;background:white;border:1px solid var(--line);padding:10px 13px;border-radius:999px}.brand{text-align:right;font-size:12px;font-weight:900;color:var(--dark)}.brand span{display:block;font-size:11px;color:var(--sub)}
+.progress-wrap{height:9px;background:#e5ded2;border-radius:999px;overflow:hidden;margin-bottom:18px}.progress{height:100%;background:linear-gradient(90deg,var(--red),var(--green));width:0;transition:.25s}
+.panel{display:none;background:white;border:1px solid #ece4d9;border-radius:var(--radius);padding:clamp(24px,5vw,42px);min-height:470px;box-shadow:0 16px 44px #4b36251b}.panel.active{display:block}
+.ey{color:var(--red);text-transform:uppercase;letter-spacing:.12em;font-weight:900;font-size:12px;margin-bottom:12px}h1{font-size:clamp(42px,7vw,66px);line-height:.97;margin:0 0 18px}h2{font-size:clamp(29px,5vw,42px);margin:0 0 16px}h3{margin:0 0 8px}.lead{font-size:19px;color:var(--sub)}.small{font-size:13px;color:var(--sub)}
+.hero{background:linear-gradient(125deg,var(--dark),var(--red));color:white;border-radius:20px;padding:26px;margin:18px 0}.hero .lead{color:#fff4ea}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:17px 0}.pill{background:#f7eee2;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:900}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.grid.three{grid-template-columns:repeat(3,1fr)}.card{background:#faf6ef;border:1px solid var(--line);border-radius:17px;padding:16px}.note{background:#fff6df;border-left:5px solid var(--orange);border-radius:12px;padding:13px 16px;margin:16px 0}.tip{background:#eef5e7;border-left:5px solid var(--green);border-radius:12px;padding:13px 16px;margin:16px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;padding:12px 18px;background:var(--red);color:white;font-weight:900;text-decoration:none}.btn.green{background:var(--green)}.btn.dark{background:var(--dark)}.btn.ghost{background:#f1ebe2;color:var(--ink)}.btn.outline{background:white;color:var(--dark);border:2px solid var(--line)}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
+.collab-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.collab,.scenario,.difficulty{border:2px solid var(--line);background:white;border-radius:18px;padding:17px;text-align:left}.collab:hover,.scenario:hover,.difficulty:hover{border-color:var(--green)}.collab .icon{font-size:28px}.style{display:inline-block;font-size:10px;font-weight:900;text-transform:uppercase;background:#f4ece1;border-radius:999px;padding:5px 8px;margin:7px 0}.collab h3{font-size:23px;color:var(--dark)}.collab p,.scenario p{color:var(--sub);margin:4px 0}
+.difficulty-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.selected{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#f7f0e7;border:1px solid var(--line);border-radius:15px;padding:13px;margin-bottom:18px}.scenario-list{display:grid;gap:12px}.scenario{width:100%}.scenario strong{display:block;font-size:19px;color:var(--dark)}
+.prompt{background:linear-gradient(135deg,#fff7ed,#f6efe5);border:1px solid var(--line);border-radius:19px;padding:21px;margin:16px 0}.speaker{font-size:12px;font-weight:900;text-transform:uppercase;color:var(--red)}.speed-control{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:12px;font-weight:900}.speed-control select{border:0;background:transparent;font-weight:900;color:var(--dark);outline:none}.spoken{font-size:clamp(23px,4vw,31px);font-weight:900;line-height:1.3;margin:9px 0;padding:14px 16px;background:#fff;border-radius:14px;border:1px solid var(--line)}.spoken::before{content:'Collaborator phrase';display:block;font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--sub);margin-bottom:7px}.coach{background:#eef5e7;border-left:5px solid var(--green);border-radius:12px;padding:13px 15px}.phrases{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.phrase{border:1px solid #d7cfc4;background:white;border-radius:999px;padding:7px 10px;font-size:12px;font-weight:800}
+.rec{border:1px solid #e1d6c7;background:#fffdf9;border-radius:17px;padding:18px;margin:17px 0}.mic-warning{background:#fff0eb;border-left:5px solid #d76457;border-radius:12px;padding:12px 14px;margin:12px 0;font-size:13px}.mic-ok{background:#eef5e7;border-left:5px solid var(--green);border-radius:12px;padding:12px 14px;margin:12px 0;font-size:13px}.rec-status{font-size:14px;font-weight:900;color:var(--sub)}.rec-status.live{color:#b92c27}.rec-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}audio{width:100%;margin-top:14px}.turns{display:flex;gap:7px;margin:12px 0}.dot{width:11px;height:11px;border-radius:50%;background:#ddd4c8}.dot.on{background:var(--red)}.dot.done{background:var(--green)}
+.review{display:grid;gap:9px;margin:14px 0}.review label{display:flex;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px}.choice{width:100%;text-align:left;border:2px solid var(--line);background:white;border-radius:13px;padding:13px 15px;margin:8px 0;font-weight:700}.choice.correct{border-color:var(--green);background:#eefaec}.choice.wrong{border-color:#d76457;background:#fff0ed}.feedback{margin-top:12px;padding:14px 16px;border-radius:12px;background:#eef5e7;border-left:5px solid var(--green)}.feedback.warn{background:#fff0eb;border-left-color:#d76457}.score{font-size:80px;font-weight:900;color:var(--dark)}
+.cta{background:linear-gradient(125deg,var(--dark),var(--red));color:white;border-radius:20px;padding:22px;margin-top:20px}.cta .btn{background:white;color:var(--dark)}
+footer{text-align:center;font-size:12px;color:var(--sub);padding-top:22px}
+body.student .editor,body.student .drawer{display:none!important}
+@media(max-width:760px){.theme{grid-template-columns:repeat(2,1fr)}.grid,.grid.three,.collab-grid,.difficulty-grid{grid-template-columns:1fr}.btn{width:100%}.actions,.rec-controls{flex-direction:column}.editor-top{align-items:flex-start;flex-direction:column}}
+</style><style id="customTheme"></style></head>
+<body class="student">
 
+
+<div class="shell">
+<div class="top"><a class="back" href="../">← Learning Hub</a><div class="brand">Inglés con Isa<span>Week 16 · Conversation Lab</span></div></div>
+<div class="progress-wrap"><div class="progress" id="progress"></div></div>
+<main>
+<section class="panel active" id="intro"><div class="ey" data-editable>Week 16 · Real-Time English</div><div class="hero"><h1 data-editable>Conversation Lab</h1><p class="lead" data-editable>Choose your collaborator. Listen. Respond. Keep the conversation moving.</p></div>
+<div class="pills"><span class="pill">🎤 Speaking practice</span><span class="pill">🔊 Spoken prompts</span><span class="pill">🌶 Tajín + CPG scenarios</span><span class="pill">🧠 Collaborator-specific quiz</span><span class="pill">📱 Mobile + PC</span></div>
+<div class="note" data-editable><strong>This is not a pronunciation test.</strong> The goal is to respond naturally in the moment, like you would in a real work conversation.</div>
+<div class="grid three"><div class="card"><strong>1. Choose</strong><p data-editable>Select the person or function you want to practice with.</p></div><div class="card"><strong>2. Converse</strong><p data-editable>Read and listen to exactly what your collaborator says, then record your response and listen back.</p></div><div class="card"><strong>3. Repeat</strong><p data-editable>Try another scenario, difficulty, or collaborator whenever you want.</p></div></div>
+<p class="small" data-editable>Practice recordings stay in this browser tab and are not uploaded by this page.</p><p class="small" data-editable>The collaborator uses the most natural English voice available on the device. Tajín is spoken with Spanish pronunciation whenever a Spanish voice is available.</p><div class="actions"><button class="btn" data-go="select">Select a Collaborator →</button></div></section>
+
+<section class="panel" id="select"><div class="ey" data-editable>01 / Choose your conversation</div><h2 data-editable>Select a Collaborator</h2><p class="lead" data-editable>Pick the type of conversation you want to practice today. You can come back and try as many as you want.</p><div class="collab-grid" id="collabGrid"></div></section>
+
+<section class="panel" id="difficulty"><div class="selected" id="selectedBanner"></div><div class="ey">02 / Choose your level</div><h2 data-editable>How much support do you want?</h2><div class="difficulty-grid">
+<button class="difficulty" data-level="guided"><strong>Level 1 · Guided</strong><p>See the prompt, coaching tip, and useful phrases before you respond.</p></button>
+<button class="difficulty" data-level="real"><strong>Level 2 · Real Conversation</strong><p>Hear the prompt and see the transcript. Coaching comes after your response.</p></button>
+<button class="difficulty" data-level="spot"><strong>Level 3 · Put Me on the Spot</strong><p>Read and listen to the collaborator, but respond without coaching tips or phrase support until after your answer.</p></button></div><div class="actions"><button class="btn ghost" data-go="select">← Choose Another Collaborator</button></div></section>
+
+<section class="panel" id="scenarios"><div class="selected" id="scenarioBanner"></div><div class="ey">03 / Choose a situation</div><h2 id="scenarioHeading">Pick a scenario</h2><div class="scenario-list" id="scenarioList"></div><div class="actions"><button class="btn ghost" data-go="difficulty">← Change Difficulty</button><button class="btn outline" data-go="select">Choose Another Collaborator</button></div></section>
+
+<section class="panel" id="conversation"><div class="selected"><div><strong id="role"></strong><div class="small" id="styleLabel"></div></div><button class="btn ghost" id="exit">← Exit Conversation</button></div><div class="turns" id="turnDots"></div><div class="ey" id="turnLabel"></div><h2 id="convTitle"></h2><p class="lead" id="convContext"></p>
+<div class="prompt"><div class="speaker" id="speaker"></div><div class="spoken" id="spoken"></div><div class="actions"><button class="btn dark" id="speak">🔊 Speak to Me</button><button class="btn outline" id="again">Listen Again</button><label class="speed-control">Speed <select id="speechSpeed"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label></div><p class="small" style="margin:10px 0 0"><strong>Read + listen:</strong> Follow the collaborator’s exact words above while the audio plays.</p></div>
+<p class="small" style="margin-top:-4px">Tip: read the collaborator phrase while you listen. Use 0.75× or 1× for comprehension, then increase to 1.25×–1.5× for realistic workplace listening. 2× is challenge mode.</p><div class="coach" id="coach"></div><div id="phraseWrap"><strong>Useful phrases</strong><div class="phrases" id="phrases"></div></div>
+<div class="rec"><div id="micEnvironment" class="mic-ok">Microphone check: ready to test.</div><div class="rec-status" id="recStatus">Ready to record · <span id="clock">0:00</span> / 0:45</div><div class="rec-controls"><button class="btn" id="startRec">🎤 Record My Response</button><button class="btn dark hidden" id="stopRec">■ Stop</button><button class="btn ghost hidden" id="retryRec">↻ Try Again</button><button class="btn outline" id="skipRec">Practice Without Recording</button></div><audio id="audio" class="hidden" controls></audio><p class="small">Your browser may ask for microphone permission. Nothing is uploaded.</p></div>
+<div class="actions"><button class="btn green hidden" id="nextTurn">Continue Conversation →</button></div></section>
+
+<section class="panel" id="review"><div class="ey">04 / Conversation review</div><h2>How did that feel?</h2><p class="lead">You do not need perfect grammar. Check whether your response helped the conversation move forward.</p><div class="review">
+<label><input type="checkbox"> I answered the question directly.</label><label><input type="checkbox"> I gave enough context without overexplaining.</label><label><input type="checkbox"> I used a clear next step, recommendation, or question when needed.</label><label><input type="checkbox"> I sounded collaborative, even when raising a concern.</label><label><input type="checkbox"> I kept the conversation moving.</label></div><div class="actions"><button class="btn" id="retryScenario">↻ Try This Scenario Again</button><button class="btn green" id="anotherScenario">Try Another Scenario</button><button class="btn dark" data-go="select">Select Another Collaborator</button><button class="btn outline" data-go="quiz">Take the Week 16 Quiz</button></div></section>
+
+<section class="panel" id="quiz"><div class="ey">05 / Collaborator quiz</div><h2><span id="quizRoleName">Your Collaborator</span> Quiz</h2><p class="small" id="quizRoleStyle"></p><h3 style="font-size:24px">Question <span id="qNum">1</span> of <span id="qTotal">4</span></h3><p class="lead">These questions are based only on the collaborator and communication skills you just practiced.</p><div class="prompt"><div class="spoken" id="qPrompt"></div></div><div id="qOptions"></div><div class="feedback hidden" id="qFeedback"></div><div class="actions"><button class="btn hidden" id="qNext">Next Question →</button><button class="btn ghost" data-go="select">← Practice Another Collaborator</button></div></section>
+
+<section class="panel" id="result"><div class="ey">Week 16 complete</div><h2>You practiced real-time workplace English.</h2><div class="score" id="finalScore">0/4</div><p class="lead" id="scoreMsg"></p><div class="card"><strong>Keep using the Conversation Lab.</strong><p>You can return and practice a different collaborator, scenario, or difficulty level anytime.</p></div><div class="cta"><h3>Record your Week 16 score</h3><p>Add your Microsoft Forms link in Settings when ready.</p><a class="btn hidden" id="formLink" target="_blank">Record My Score →</a><button class="btn" id="formPending" disabled>Microsoft Forms link pending</button></div><div class="actions"><button class="btn dark" data-go="select">Try Another Collaborator</button><button class="btn ghost" id="retake">↻ Retake Quiz</button><a class="btn outline" href="../">Back to Learning Hub</a></div></section>
+</main><footer>Inglés con Isa · Learn it. Practice it. Use it.</footer></div>
+
+<script id="collabData" type="application/json">[{"id": "distributor", "name": "Distributor", "icon": "📦", "style": "Busy & Direct", "subtitle": "Inventory • Orders • Promotions • Supply", "phrases": ["Quick update —", "What I can confirm is…", "I’ll check and get back to you by…", "One option would be…"], "scenarios": [{"title": "Inventory Before a Promotion", "context": "A distributor is preparing for a Tajín promotion next week and is concerned about inventory on key items.", "turns": [{"prompt": "Hey, we’re seeing lower inventory than expected on a few Tajín items. Do you know when the next shipment is coming?", "coach": "Give the status you know. If you do not know the exact answer, say what you will verify and when you will follow up."}, {"prompt": "Okay. Do you think we’ll have enough product for the promotion next week?", "coach": "Avoid guessing. Explain what you know, identify the risk, and give a next step."}, {"prompt": "If inventory stays tight, what would you recommend we prioritize?", "coach": "Make a recommendation. Be specific and solution-oriented."}]}, {"title": "Order Change Request", "context": "A distributor wants to increase an order at the last minute after seeing stronger demand.", "turns": [{"prompt": "Demand came in higher than expected. Can we increase our Tajín order for this week?", "coach": "Acknowledge the request and explain what you need to confirm."}, {"prompt": "What’s the earliest you could let me know?", "coach": "Give a realistic commitment and timing."}, {"prompt": "If we can’t get the full quantity, what other option do we have?", "coach": "Offer an alternative: partial quantity, timing change, or prioritization."}]}]}, {"id": "finance", "name": "Finance / Accounting", "icon": "🧾", "style": "Detail-Oriented", "subtitle": "Invoices • POs • Receipts • Budgets", "phrases": ["Let me double-check that.", "What I’m seeing is…", "There may be a difference between…", "I’ll send the backup by…"], "scenarios": [{"title": "Invoice vs. PO", "context": "Finance noticed that the invoice amount does not match the purchase order.", "turns": [{"prompt": "The invoice amount doesn’t match the PO. Do you know what happened?", "coach": "Do not guess. Explain what you know and what you need to verify."}, {"prompt": "Can you confirm whether the vendor changed the final amount?", "coach": "Clarify what you will check and where you will get the answer."}, {"prompt": "I need this before close. When can you send me the backup?", "coach": "Give a concrete, realistic time commitment."}]}, {"title": "Budget Check", "context": "Finance is reviewing spend for a Tajín activation and sees costs coming in above the original estimate.", "turns": [{"prompt": "We’re above the original estimate for this activation. What changed?", "coach": "Explain the main driver without sounding defensive."}, {"prompt": "Was the additional spend approved?", "coach": "State what was approved, what still needs confirmation, or what you will verify."}, {"prompt": "What can we adjust to stay closer to budget?", "coach": "Recommend a practical tradeoff or next step."}]}]}, {"id": "hr", "name": "HR", "icon": "👥", "style": "Supportive & Clarifying", "subtitle": "PTO • Benefits • Policies • Employee Questions", "phrases": ["I wanted to clarify…", "Can you walk me through…?", "What would I need to do next?", "Just to make sure I understand…"], "scenarios": [{"title": "PTO Question", "context": "You need time off and want to make sure you understand the process before submitting your request.", "turns": [{"prompt": "Sure — what question do you have about your PTO request?", "coach": "Explain your situation clearly in one or two sentences."}, {"prompt": "Are you asking about your available balance or the approval process?", "coach": "Clarify exactly what you need."}, {"prompt": "Okay. What dates are you considering?", "coach": "Give the dates and confirm the next action you should take."}]}, {"title": "Workplace Concern", "context": "You want to speak with HR about a communication issue that is affecting your work.", "turns": [{"prompt": "Thanks for reaching out. What’s been going on?", "coach": "Describe the situation factually. Focus on behavior and impact, not labels."}, {"prompt": "Can you give me one example of when this happened?", "coach": "Give a specific example with enough context to understand it."}, {"prompt": "What would a helpful next step look like for you?", "coach": "Explain what support, clarification, or outcome you are looking for."}]}]}, {"id": "trade", "name": "Trade Marketing", "icon": "🛒", "style": "Field-Focused", "subtitle": "Displays • Demos • Retail Execution • Promotions", "phrases": ["What we’re seeing in the field is…", "The main issue seems to be…", "One thing we could adjust is…", "I’d recommend…"], "scenarios": [{"title": "Inconsistent Displays", "context": "Tajín displays are not being executed consistently across stores.", "turns": [{"prompt": "We’re seeing inconsistent Tajín displays across stores. What are you hearing from the field?", "coach": "Summarize the pattern, not every detail."}, {"prompt": "What do you think is causing the issue?", "coach": "Give your best professional assessment and explain why."}, {"prompt": "What should we change before the next activation?", "coach": "Recommend one or two concrete actions."}]}, {"title": "Short-Notice Retail Opportunity", "context": "A retailer offered additional display space, but the team has only one week to execute.", "turns": [{"prompt": "We just got extra display space for Tajín, but we only have one week. Can we execute?", "coach": "Give a realistic status, not an automatic yes."}, {"prompt": "What would be the biggest execution risk?", "coach": "Name the operational risk clearly."}, {"prompt": "What do you need from us today to make this work?", "coach": "Ask for the specific support or decision needed."}]}]}, {"id": "brand", "name": "Brand Marketing", "icon": "🎯", "style": "Idea-Driven", "subtitle": "Campaigns • Assets • Launches • Approvals", "phrases": ["The main objective is…", "One concern I have is…", "Another option might be…", "What if we…?"], "scenarios": [{"title": "Campaign Assets", "context": "A Tajín campaign is close to launch, but final creative approval is still pending.", "turns": [{"prompt": "Where are we on the campaign assets?", "coach": "Use status, challenge, and next step."}, {"prompt": "If approval doesn’t come through today, what does that affect?", "coach": "Explain the impact clearly without overdramatizing."}, {"prompt": "What would you recommend we do?", "coach": "Offer a practical alternative or decision."}]}, {"title": "New Activation Idea", "context": "The brand team is considering a new consumer activation, but timing and execution resources are limited.", "turns": [{"prompt": "I like the concept. Do you think we can launch it next month?", "coach": "Acknowledge the idea and assess timing honestly."}, {"prompt": "What’s the biggest thing we’d need to solve first?", "coach": "Name the most important dependency or risk."}, {"prompt": "If next month is too aggressive, what would you suggest instead?", "coach": "Recommend a realistic alternative."}]}]}, {"id": "boss", "name": "Direct Boss", "icon": "💼", "style": "Executive & Direct", "subtitle": "Updates • Priorities • Risks • Recommendations", "phrases": ["Quick update —", "The main issue is…", "The impact is…", "What I recommend is…"], "scenarios": [{"title": "Launch Readiness", "context": "Your manager wants a fast update on whether a Tajín project is ready to launch.", "turns": [{"prompt": "Give me the quick version. Are we ready to launch?", "coach": "Lead with the answer first, then one sentence of context."}, {"prompt": "What’s the biggest risk?", "coach": "Name one priority risk and its impact."}, {"prompt": "What do you recommend we do?", "coach": "Make a recommendation, not just another update."}]}, {"title": "Competing Priorities", "context": "You have two important deadlines at the same time and need your manager to help prioritize.", "turns": [{"prompt": "You have both projects due this week. What’s your plan?", "coach": "Explain your current priority and why."}, {"prompt": "What happens if we keep both deadlines?", "coach": "Explain the tradeoff or risk directly."}, {"prompt": "What decision do you need from me?", "coach": "Ask for a clear prioritization decision."}]}]}, {"id": "meeting", "name": "Meeting Mode", "icon": "🗣️", "style": "Fast-Paced", "subtitle": "Unexpected Questions • Opinions • Clarification", "phrases": ["That’s a good question. My initial thought is…", "When you say ___, do you mean…?", "The main reason is…", "One thing we may want to consider is…"], "scenarios": [{"title": "Put on the Spot", "context": "You are in a cross-functional meeting and someone unexpectedly asks for your opinion.", "turns": [{"prompt": "What do you think we should do?", "coach": "Buy yourself a moment, then give a clear initial opinion."}, {"prompt": "Why do you think that’s the better option?", "coach": "Give one or two reasons, not a long speech."}, {"prompt": "What would you need to make that happen?", "coach": "Name the support, information, or decision required."}]}, {"title": "Clarify Before Answering", "context": "A meeting question is vague and you need to clarify before giving an answer.", "turns": [{"prompt": "Can we improve the rollout?", "coach": "Do not guess what they mean. Ask a clarifying question."}, {"prompt": "I mean the store execution. What would you change?", "coach": "Now answer the clarified question with one recommendation."}, {"prompt": "What would you test first?", "coach": "Suggest a practical first step."}]}]}, {"id": "foodservice", "name": "Food Service", "icon": "🌮", "style": "Customer-Focused", "subtitle": "Operators • Menu Applications • Samples • Selling", "phrases": ["One application that could work is…", "What are you looking for in the flavor profile?", "One thing that makes Tajín useful here is…", "I can follow up with…"], "scenarios": [{"title": "Restaurant Menu Application", "context": "A restaurant operator is interested in using Tajín on a new menu item but wants guidance.", "turns": [{"prompt": "We’re interested in using Tajín on a new menu item. What would you recommend?", "coach": "Ask one useful question or suggest a relevant application."}, {"prompt": "We like the idea, but we’re worried it could be too spicy for some guests. What do you think?", "coach": "Address the concern and explain how the product can be used thoughtfully."}, {"prompt": "Can you send us samples and a few application ideas?", "coach": "Confirm the next step and what you will send or coordinate."}]}, {"title": "Foodservice Distributor Conversation", "context": "A foodservice distributor is evaluating whether Tajín fits its restaurant customer base.", "turns": [{"prompt": "Why should our restaurant customers consider Tajín?", "coach": "Give a concise value statement focused on usage and customer relevance."}, {"prompt": "What types of menu applications are you seeing?", "coach": "Give a few clear examples without overloading the listener."}, {"prompt": "What would be the best way for us to test demand?", "coach": "Recommend samples, operator outreach, a pilot, or another practical next step."}]}]}]</script>
+<script id="quizData" type="application/json">{"distributor": [{"prompt": "A distributor asks when the next Tajín shipment is coming, but you do not have the confirmed timing yet. What is the strongest response?", "options": ["I’m not sure right now.", "I don’t have the confirmed timing yet, but I’ll verify it and get back to you by 2 PM.", "The supply team should know more than I do."], "correct": 1, "feedback": ["Honest, but it stops the conversation without a next step.", "Best fit: honest, specific, and action-oriented.", "This shifts responsibility instead of helping the distributor."], "takeaway": "When you do not know, pair honesty with a clear follow-up action."}, {"prompt": "Inventory may be tight for next week’s Tajín promotion. What is the best way to respond?", "options": ["We should probably be okay.", "I don’t want to promise that yet. I’ll confirm available inventory and let you know what we can support for the promotion.", "Let’s just reduce the promotion."], "correct": 1, "feedback": ["This sounds reassuring, but it is still a guess.", "Best fit: avoid guessing, explain what you will confirm, and keep the promotion discussion moving.", "This jumps to a solution before confirming the actual inventory situation."], "takeaway": "Do not guess about supply. Confirm the facts and then recommend a path forward."}, {"prompt": "The distributor asks what to prioritize if inventory stays tight. Which answer is strongest?", "options": ["Whatever is easiest for the warehouse.", "I’d recommend prioritizing the items tied to the promotion first, then we can review the remaining quantities together.", "We can decide later if it becomes a problem."], "correct": 1, "feedback": ["This does not connect the decision to the business need.", "Best fit: it gives a clear recommendation and explains the priority.", "This avoids the decision the distributor is asking you to help make."], "takeaway": "A strong distributor conversation includes a practical recommendation."}, {"prompt": "Demand came in higher than expected and the distributor wants to increase this week’s order. What should you say first?", "options": ["Yes, we can increase it.", "I can check what additional quantity is available and confirm the earliest timing with you today.", "You should send a new order and see what happens."], "correct": 1, "feedback": ["Do not commit before confirming availability.", "Best fit: acknowledge the request, explain what you will verify, and give timing.", "This does not give the distributor a clear or helpful process."], "takeaway": "Acknowledge the request, verify feasibility, and commit to a follow-up time."}], "finance": [{"prompt": "Finance tells you the invoice amount does not match the PO. You are not sure why yet. What is the strongest response?", "options": ["The vendor probably changed it.", "Let me double-check the PO and final invoice. I’ll confirm what changed and get back to you this afternoon.", "I didn’t create the invoice."], "correct": 1, "feedback": ["Do not guess about the cause.", "Best fit: verify the documents and give a clear follow-up time.", "This may be true, but it does not help resolve the discrepancy."], "takeaway": "With Finance, be precise: verify the source, explain the difference, and follow up."}, {"prompt": "Finance asks whether the vendor changed the final amount. What is the best response if you have not confirmed it yet?", "options": ["I think so.", "I haven’t confirmed that yet. I’ll check the vendor’s final backup and let you know.", "That sounds like something the vendor would do."], "correct": 1, "feedback": ["This sounds uncertain but still makes an assumption.", "Best fit: clearly separate what you know from what still needs verification.", "This is speculation and can create confusion."], "takeaway": "Separate confirmed facts from assumptions."}, {"prompt": "Finance says, “I need the backup before close. When can you send it?” Which response is strongest?", "options": ["I’ll try to get it to you soon.", "I can send the backup by 3 PM today.", "I’ll work on it when I have a chance."], "correct": 1, "feedback": ["Too vague for a time-sensitive close process.", "Best fit: a specific and realistic commitment.", "This does not give Finance usable timing."], "takeaway": "Finance conversations often need a concrete deadline, not a general promise."}, {"prompt": "An activation is above the original estimate. Finance asks what can be adjusted. What is the strongest response?", "options": ["We’ll need to spend more.", "One option is to reduce the lower-priority production item and keep the core activation elements. I can send the revised estimate today.", "Marketing should decide."], "correct": 1, "feedback": ["This states the problem but does not offer a solution.", "Best fit: identify a practical tradeoff and give a next step.", "Cross-functional decisions still benefit from your recommendation."], "takeaway": "When discussing budgets, explain the tradeoff and recommend an action."}], "hr": [{"prompt": "HR asks whether your PTO question is about your available balance or the approval process. What is the clearest response?", "options": ["Both, kind of.", "I want to confirm my available balance first, and then I’d like to make sure I understand the approval process.", "I have a PTO question."], "correct": 1, "feedback": ["This is understandable but not very specific.", "Best fit: clearly state the two things you need help with.", "This repeats what HR already knows."], "takeaway": "A clear HR question helps the other person guide you faster."}, {"prompt": "HR asks what dates you are considering for PTO. Which response is strongest?", "options": ["Sometime next month.", "I’m considering November 12 through November 14. Should I submit those dates in the system now?", "I haven’t decided exactly."], "correct": 1, "feedback": ["This does not give HR enough information to advise you.", "Best fit: give the dates and confirm the next step.", "If you do not know the dates yet, you may not be ready to submit the request."], "takeaway": "Give the relevant details and ask what action comes next."}, {"prompt": "You are explaining a workplace communication concern to HR. Which approach is strongest?", "options": ["My manager is impossible to work with.", "In Monday’s meeting, I was interrupted several times while giving my update, and I wasn’t able to finish the information the team needed.", "Everyone knows there is a problem."], "correct": 1, "feedback": ["This labels the person instead of describing the behavior.", "Best fit: factual, specific, and focused on workplace impact.", "This is broad and does not give HR a usable example."], "takeaway": "Describe the behavior, context, and impact instead of labeling the person."}, {"prompt": "HR asks, “What would a helpful next step look like for you?” What is the strongest response?", "options": ["I just want it fixed.", "I’d like help thinking through how to address the communication issue directly and what I should do if it continues.", "Whatever you think is best."], "correct": 1, "feedback": ["The goal is understandable, but the request is not specific.", "Best fit: it explains the support you are asking HR to provide.", "HR can advise you, but it helps to explain what outcome or support you need."], "takeaway": "When asking for support, explain what a useful next step would look like."}], "trade": [{"prompt": "Trade Marketing asks what you are hearing about inconsistent Tajín displays in stores. What is the strongest update?", "options": ["Some stores look good and some don’t.", "We’re seeing the biggest inconsistency in stores where the display instructions were not confirmed before execution. I’m still checking whether that is the main pattern.", "The merchandisers need to do better."], "correct": 1, "feedback": ["This is true but too general to help the team act.", "Best fit: summarize the field pattern and clearly separate the working hypothesis from confirmed information.", "This assigns blame without explaining the execution issue."], "takeaway": "Field updates should summarize the pattern and point toward the operational issue."}, {"prompt": "You are asked what may be causing inconsistent retail execution. Which response is strongest?", "options": ["I think people are confused.", "The main issue seems to be inconsistent communication on display requirements. I’d like to confirm that against the field feedback before we change the process.", "It’s probably the stores."], "correct": 1, "feedback": ["Too vague to guide a solution.", "Best fit: give a professional assessment while showing what still needs confirmation.", "This is an unsupported assumption."], "takeaway": "Give your best assessment, but be clear about what is confirmed and what is still being tested."}, {"prompt": "A retailer offers extra Tajín display space with only one week to execute. What should you say first?", "options": ["Yes, we can do it.", "We may be able to, but I want to confirm materials, inventory, and field coverage today before I commit to execution.", "That’s not enough time."], "correct": 1, "feedback": ["Do not commit before checking the execution requirements.", "Best fit: acknowledge the opportunity and identify the critical dependencies.", "This rejects the opportunity before assessing whether it can work."], "takeaway": "Fast retail opportunities still require a realistic execution check."}, {"prompt": "Trade Marketing asks, “What do you need from us today to make this work?” Which answer is strongest?", "options": ["Just support.", "I need confirmation on final display specs and available POS materials by noon so the field team can execute the plan.", "I’ll let you know later."], "correct": 1, "feedback": ["Too broad to act on.", "Best fit: specific need + timing + reason.", "This delays a decision when the team needs clear direction."], "takeaway": "Ask for the exact decision, material, or support needed to execute."}], "brand": [{"prompt": "Brand Marketing asks, “Where are we on the campaign assets?” What is the strongest response?", "options": ["We’re working on them.", "The core assets are complete. We’re waiting on final approval, and I’ll follow up again this afternoon.", "They should be ready soon."], "correct": 1, "feedback": ["This gives status but not enough useful detail.", "Best fit: status, challenge, and next step.", "This is vague about both status and timing."], "takeaway": "A strong creative update includes status, dependency, and next action."}, {"prompt": "Approval may not come through today. Brand asks what that affects. Which response is strongest?", "options": ["It could be a problem.", "If approval moves past today, final production would shift and the current launch timing may be at risk.", "We’ll figure it out."], "correct": 1, "feedback": ["This does not explain the business impact.", "Best fit: clearly connect the approval delay to production and timing.", "This is reassuring but not informative."], "takeaway": "Explain the consequence of a delay so the team can make a decision."}, {"prompt": "Brand asks what you recommend if approval is delayed. What is the strongest answer?", "options": ["Wait until we know more.", "I’d recommend protecting the launch date by finalizing everything that does not depend on approval today, then reassessing the remaining items tomorrow morning.", "Whatever the team wants to do."], "correct": 1, "feedback": ["Waiting may waste time on work that can continue now.", "Best fit: it offers a practical way to reduce risk while keeping flexibility.", "A recommendation should help the team decide, not hand the question back."], "takeaway": "Constructive brand conversations move from issue to recommendation."}, {"prompt": "The team likes a new activation idea but next month may be too aggressive. What is the strongest response?", "options": ["I don’t think we can do it.", "I like the concept. One concern is the execution timeline. Another option might be to pilot it in one market next month and expand after we learn from it.", "Let’s move it to next year."], "correct": 1, "feedback": ["This rejects the idea without offering a path forward.", "Best fit: acknowledge the concept, name the risk, and suggest a realistic alternative.", "This is a much larger change than the situation requires."], "takeaway": "Good pushback protects the idea while improving the execution plan."}], "boss": [{"prompt": "Your boss says, “Give me the quick version. Are we ready to launch?” What is the strongest answer?", "options": ["There are a lot of details, but we’re getting there.", "We’re close, but final approval is still open. If we receive it today, we can stay on the current launch timeline.", "I can send you a full recap."], "correct": 1, "feedback": ["Too vague for an executive update.", "Best fit: answer first, then give the key dependency and impact.", "A recap may be useful later, but it does not answer the question now."], "takeaway": "With your boss, lead with the answer and the most important context."}, {"prompt": "Your boss asks, “What’s the biggest risk?” Which response is strongest?", "options": ["There are several risks.", "The biggest risk is final approval. If it slips past Thursday, the launch timing could move.", "The team is a little nervous about the timeline."], "correct": 1, "feedback": ["This does not prioritize the information.", "Best fit: one clear risk plus its business impact.", "This describes a feeling rather than the operational risk."], "takeaway": "Executive communication is specific: risk + impact."}, {"prompt": "Your boss asks, “What do you recommend we do?” Which response is strongest?", "options": ["I’m not sure. What do you think?", "I recommend we keep Friday as the target through today, but if approval is still open tomorrow morning, move the launch to Monday.", "We can wait and see."], "correct": 1, "feedback": ["You can ask for guidance, but first give your professional recommendation when you have one.", "Best fit: a specific recommendation with a decision point.", "This avoids the decision instead of helping your manager make it."], "takeaway": "Move from reporting the situation to recommending a course of action."}, {"prompt": "You have two important deadlines at the same time. Your boss asks what decision you need. What is the strongest answer?", "options": ["I need help.", "I need a priority call between the retailer deck and the activation recap. I can finish one today at full quality, but doing both today creates a timing risk.", "Both are important."], "correct": 1, "feedback": ["True, but too broad for your manager to act on.", "Best fit: clearly explain the tradeoff and the decision you need.", "This repeats the problem without asking for a decision."], "takeaway": "When priorities conflict, make the tradeoff visible and ask for a clear decision."}], "meeting": [{"prompt": "Someone unexpectedly asks, “What do you think we should do?” You need a second to organize your thoughts. Which response is most natural?", "options": ["I don’t know yet.", "That’s a good question. My initial thought is that we should test the smaller option first.", "Please give me time to formulate my response."], "correct": 1, "feedback": ["It is okay not to know, but this ends the conversation too quickly if you do have an initial view.", "Best fit: buy a moment naturally and then contribute an idea.", "Professional, but overly formal for a normal workplace discussion."], "takeaway": "Use a natural bridge to buy time, then answer the question."}, {"prompt": "Someone asks, “Can we improve the rollout?” but you are not sure what part they mean. What should you do first?", "options": ["Give your best guess.", "Ask a focused clarifying question, such as “When you say rollout, do you mean the store execution or the timing?”", "Explain the entire rollout from the beginning."], "correct": 1, "feedback": ["Guessing can lead you to answer the wrong question.", "Best fit: clarify the target before giving your recommendation.", "More information is not automatically more useful."], "takeaway": "Clarifying is a professional communication skill."}, {"prompt": "Someone asks why you prefer one option. What is the strongest response?", "options": ["It just seems better.", "The main reason is execution risk. The smaller pilot lets us test the process before we scale it.", "That’s just my opinion."], "correct": 1, "feedback": ["This does not explain your reasoning.", "Best fit: give one clear reason connected to the business situation.", "This weakens your contribution instead of explaining it."], "takeaway": "Support your opinion with one or two clear reasons."}, {"prompt": "The group likes your recommendation and asks what you need to make it happen. What is the strongest answer?", "options": ["I’ll figure it out.", "I’d need final confirmation on the pilot market and one owner from Trade Marketing by Thursday.", "Probably some help from the team."], "correct": 1, "feedback": ["This misses the opportunity to ask for the support you need.", "Best fit: specific support, ownership, and timing.", "This is too general for the group to act on."], "takeaway": "Keep the conversation moving by naming the concrete support or decision required."}], "foodservice": [{"prompt": "A restaurant operator asks how Tajín could work on a new menu item. What is the strongest first response?", "options": ["You can put Tajín on almost anything.", "Absolutely. What type of menu item are you developing, and what flavor profile are you trying to create?", "I can send you our product information."], "correct": 1, "feedback": ["Enthusiastic, but too broad to tailor a useful recommendation.", "Best fit: learn about the operator’s application before recommending a use.", "Product information may help later, but first understand the customer’s need."], "takeaway": "Strong foodservice selling starts with a useful question."}, {"prompt": "The operator likes the idea but is concerned the Tajín application could be too spicy for some guests. What is the strongest response?", "options": ["Tajín really isn’t that spicy.", "I see the concern. One option is to test the amount and application so you can keep the chili-lime flavor balanced for your guests.", "Most people like Tajín, so it should be fine."], "correct": 1, "feedback": ["This dismisses the customer’s concern.", "Best fit: acknowledge the concern and suggest a practical test.", "This relies on a general statement instead of helping the operator make a decision."], "takeaway": "Acknowledge the concern and move toward a practical solution."}, {"prompt": "The operator asks for samples and application ideas. What is the strongest response?", "options": ["Sure, I’ll see what I can find.", "Absolutely. I’ll coordinate samples and send a few application ideas that fit the concept we discussed. I’ll confirm timing with you tomorrow.", "You can look online for ideas too."], "correct": 1, "feedback": ["Helpful intent, but the next step is vague.", "Best fit: confirm what you will do and when you will follow up.", "This shifts the work back to the customer."], "takeaway": "Close customer conversations with a clear follow-up commitment."}, {"prompt": "A foodservice distributor asks how to test demand for Tajín with restaurant customers. What is the strongest recommendation?", "options": ["Add it to the catalog and see what happens.", "I’d start with a small group of operators, provide samples and application ideas, then use their feedback to decide how broadly to expand.", "Ask every customer at once."], "correct": 1, "feedback": ["This does not create a structured way to learn from demand.", "Best fit: a practical pilot gives the distributor information before scaling.", "This may create activity, but it is less targeted and harder to learn from."], "takeaway": "A focused pilot can turn interest into useful customer feedback."}]}</script>
+<script id="settingsData" type="application/json">{"formsUrl":""}</script>
+<script>
+let collaborators=JSON.parse(collabData.textContent),quizData=JSON.parse(document.getElementById('quizData').textContent),settings=JSON.parse(settingsData.textContent);
+const $=id=>document.getElementById(id);let collab=null,level='guided',scenario=null,turn=0,q=0,score=0,stream=null,recorder=null,parts=[],timer=null,timeout=null,secs=0,audioUrl=null;
+const prog={intro:0,select:8,difficulty:16,scenarios:24,conversation:38,review:75,quiz:84,result:100};
+function nav(id){document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===id));$('progress').style.width=(prog[id]||0)+'%';window.scrollTo(0,0);if(id==='select')renderCollabs();if(id==='difficulty')renderBanner();if(id==='scenarios')renderScenarios();if(id==='quiz')renderQuiz();if(id==='result')renderResult()}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>nav(b.dataset.go));
+function esc(s){return String(s??'').replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m]))}
+function renderCollabs(){collabGrid.innerHTML='';collaborators.forEach(c=>{const b=document.createElement('button');b.className='collab';b.innerHTML=`<div class="icon">${c.icon}</div><div class="style">${esc(c.style)}</div><h3>${esc(c.name)}</h3><p>${esc(c.subtitle)}</p>`;b.onclick=()=>{collab=c;q=0;score=0;nav('difficulty')};collabGrid.append(b)})}
+function renderBanner(){if(!collab)return nav('select');selectedBanner.innerHTML=`<div><strong>${collab.icon} ${esc(collab.name)}</strong><div class="small">${esc(collab.style)} · ${esc(collab.subtitle)}</div></div>`}
+document.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>{level=b.dataset.level;nav('scenarios')});
+function levelName(){return level==='guided'?'Guided':level==='real'?'Real Conversation':'Put Me on the Spot'}
+function renderScenarios(){scenarioBanner.innerHTML=`<div><strong>${collab.icon} ${esc(collab.name)}</strong><div class="small">${esc(collab.style)} · ${levelName()}</div></div>`;scenarioHeading.textContent='Choose a '+collab.name+' scenario';scenarioList.innerHTML='';collab.scenarios.forEach(s=>{const b=document.createElement('button');b.className='scenario';b.innerHTML=`<strong>${esc(s.title)}</strong><p>${esc(s.context)}</p>`;b.onclick=()=>{scenario=s;turn=0;q=0;score=0;startConversation()};scenarioList.append(b)})}
+function startConversation(){cleanup();nav('conversation');renderTurn();setTimeout(speakCurrent,120)}
+function renderTurn(){const t=scenario.turns[turn];role.textContent=collab.icon+' '+collab.name;styleLabel.textContent=collab.style+' · '+levelName();turnLabel.textContent='Conversation Turn '+(turn+1)+' of '+scenario.turns.length;convTitle.textContent=scenario.title;convContext.textContent=scenario.context;speaker.textContent=collab.name+' says:';spoken.textContent=t.prompt;coach.textContent='Coach: '+t.coach;phrases.innerHTML='';collab.phrases.forEach(p=>{const x=document.createElement('span');x.className='phrase';x.textContent=p;phrases.append(x)});coach.classList.toggle('hidden',level!=='guided');phraseWrap.classList.toggle('hidden',level!=='guided');spoken.classList.remove('hidden');nextTurn.classList.add('hidden');turnDots.innerHTML='';scenario.turns.forEach((_,i)=>{const d=document.createElement('span');d.className='dot '+(i<turn?'done':i===turn?'on':'');turnDots.append(d)});resetRec()}
+function getSpeechVoices(){
+  return ('speechSynthesis' in window)?speechSynthesis.getVoices():[];
+}
+
+function bestEnglishVoice(){
+  const voices=getSpeechVoices();
+  const preferred=[/Microsoft.*Jenny/i,/Microsoft.*Aria/i,/Microsoft.*Guy/i,/Microsoft.*Emma/i,/Google US English/i,/Samantha/i,/Daniel/i,/Alex/i];
+  for(const rule of preferred){
+    const found=voices.find(v=>rule.test(v.name)&&/^en/i.test(v.lang));
+    if(found)return found;
+  }
+  return voices.find(v=>/^en-US/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang))||null;
+}
+
+function bestSpanishVoice(){
+  const voices=getSpeechVoices();
+  const preferred=[/Microsoft.*Dalia/i,/Microsoft.*Jorge/i,/Microsoft.*Alvaro/i,/Google.*Español/i,/Paulina/i,/Monica/i,/Mónica/i];
+  for(const rule of preferred){
+    const found=voices.find(v=>rule.test(v.name)&&/^es/i.test(v.lang));
+    if(found)return found;
+  }
+  return voices.find(v=>/^es-MX/i.test(v.lang))||voices.find(v=>/^es/i.test(v.lang))||null;
+}
+
+function currentSpeechSpeed(){
+  const control=document.getElementById('speechSpeed');
+  return control?Number(control.value||1):1;
+}
+function sayPiece(words,lang,voice,baseRate,pitch){
+  return new Promise(resolve=>{
+    const utterance=new SpeechSynthesisUtterance(words);
+    utterance.lang=lang;
+    if(voice)utterance.voice=voice;
+    utterance.rate=Math.max(0.5,Math.min(2,baseRate*currentSpeechSpeed()));
+    utterance.pitch=pitch;
+    utterance.volume=1;
+    utterance.onend=resolve;
+    utterance.onerror=resolve;
+    speechSynthesis.speak(utterance);
+  });
+}
+
+async function speakNatural(text){
+  if(!('speechSynthesis'in window))return;
+  speechSynthesis.cancel();
+
+  const english=bestEnglishVoice();
+  const spanish=bestSpanishVoice();
+  const pieces=String(text).split(/(Taj[ií]n)/gi).filter(Boolean);
+
+  for(const piece of pieces){
+    if(/^Taj[ií]n$/i.test(piece)){
+      if(spanish){
+        await sayPiece('Tajín','es-MX',spanish,.88,1.0);
+      }else{
+        await sayPiece('tah HEEN','en-US',english,.85,1.0);
+      }
+    }else{
+      await sayPiece(piece,'en-US',english,.93,1.02);
+    }
+  }
+}
+
+function speakCurrent(){
+  if(!scenario?.turns?.[turn]){
+    spoken.classList.remove('hidden');
+    return;
+  }
+  speakNatural(scenario.turns[turn].prompt);
+}
+speak.onclick=speakCurrent;again.onclick=speakCurrent;exit.onclick=()=>{cleanup();nav('scenarios')};
+function stopTracks(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}clearInterval(timer);clearTimeout(timeout)}
+function cleanup(){if(recorder&&recorder.state==='recording'){recorder.onstop=null;recorder.stop()}stopTracks();if(audioUrl){URL.revokeObjectURL(audioUrl);audioUrl=null}}
+function resetRec(){cleanup();secs=0;clock.textContent='0:00';recStatus.classList.remove('live');recStatus.firstChild.textContent='Ready to record · ';startRec.classList.remove('hidden');stopRec.classList.add('hidden');retryRec.classList.add('hidden');skipRec.classList.remove('hidden');audio.classList.add('hidden')}
+function finishPractice(){nextTurn.classList.remove('hidden');if(level!=='guided'){coach.classList.remove('hidden');phraseWrap.classList.remove('hidden')}}
+startRec.onclick=async()=>{
+  const micBox=document.getElementById('micEnvironment');
+
+  if(!window.isSecureContext){
+    micBox.className='mic-warning';
+    micBox.innerHTML='<strong>Local preview:</strong> Chrome/Edge block microphone recording when an HTML file is opened directly from your computer. The recorder will work after this page is uploaded to GitHub Pages (HTTPS).';
+    alert('Microphone recording is blocked in local-file mode. Upload the exported index.html to GitHub Pages, then test the recorder there.');
+    return;
+  }
+
+  if(!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder==='undefined'){
+    micBox.className='mic-warning';
+    micBox.innerHTML='<strong>Recording is not supported in this browser.</strong> Try the latest Chrome or Edge.';
+    return;
+  }
+
+  if('speechSynthesis' in window) speechSynthesis.cancel();
+
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    parts=[];secs=0;
+    const types=['audio/webm;codecs=opus','audio/webm','audio/mp4'];
+    const mime=types.find(t=>MediaRecorder.isTypeSupported(t))||'';
+    recorder=mime?new MediaRecorder(stream,{mimeType:mime}):new MediaRecorder(stream);
+
+    recorder.ondataavailable=e=>{if(e.data&&e.data.size)parts.push(e.data)};
+
+    recorder.onstop=()=>{
+      stopTracks();
+      if(audioUrl){URL.revokeObjectURL(audioUrl);audioUrl=null}
+      const blob=new Blob(parts,{type:recorder.mimeType||'audio/webm'});
+
+      if(!blob.size){
+        recStatus.classList.remove('live');
+        recStatus.firstChild.textContent='No audio captured · ';
+        startRec.classList.remove('hidden');
+        skipRec.classList.remove('hidden');
+        stopRec.classList.add('hidden');
+        micBox.className='mic-warning';
+        micBox.textContent='No audio was captured. Try again or use Practice Without Recording.';
+        return;
+      }
+
+      audioUrl=URL.createObjectURL(blob);
+      audio.src=audioUrl;
+      audio.classList.remove('hidden');
+      recStatus.classList.remove('live');
+      recStatus.firstChild.textContent='Recording ready · ';
+      stopRec.classList.add('hidden');
+      retryRec.classList.remove('hidden');
+      micBox.className='mic-ok';
+      micBox.textContent='Microphone worked. Listen back below or try again.';
+      finishPractice();
+    };
+
+    recorder.start();
+    micBox.className='mic-ok';
+    micBox.textContent='Microphone active. Speak now.';
+    recStatus.classList.add('live');
+    recStatus.firstChild.textContent='Recording · ';
+    startRec.classList.add('hidden');
+    skipRec.classList.add('hidden');
+    stopRec.classList.remove('hidden');
+
+    timer=setInterval(()=>{secs++;clock.textContent='0:'+String(secs).padStart(2,'0')},1000);
+    timeout=setTimeout(()=>{if(recorder?.state==='recording')recorder.stop()},45000);
+
+  }catch(e){
+    stopTracks();
+    recStatus.classList.remove('live');
+    recStatus.firstChild.textContent='Microphone unavailable · ';
+    micBox.className='mic-warning';
+    const denied=e && (e.name==='NotAllowedError'||e.name==='PermissionDeniedError');
+    micBox.innerHTML=denied
+      ? '<strong>Microphone permission was denied.</strong> Allow microphone access in your browser site settings, then try again.'
+      : '<strong>Microphone could not start.</strong> Try Chrome/Edge and confirm another app is not blocking the microphone.';
+  }
+};
+stopRec.onclick=()=>{if(recorder?.state==='recording')recorder.stop()};retryRec.onclick=resetRec;skipRec.onclick=()=>{recStatus.firstChild.textContent='Speaking practice complete · ';startRec.classList.add('hidden');skipRec.classList.add('hidden');retryRec.classList.remove('hidden');finishPractice()};
+nextTurn.onclick=()=>{cleanup();if(turn<scenario.turns.length-1){turn++;renderTurn();setTimeout(speakCurrent,100)}else nav('review')};retryScenario.onclick=()=>{turn=0;startConversation()};anotherScenario.onclick=()=>nav('scenarios');
+function currentQuiz(){
+  if(!collab || !quizData[collab.id]) return [];
+  return quizData[collab.id];
+}
+function renderQuiz(){
+  if(!collab){
+    alert('Choose a collaborator and complete a conversation before taking a quiz.');
+    nav('select');
+    return;
+  }
+  const bank=currentQuiz();
+  if(!bank.length){
+    alert('No quiz has been created for this collaborator yet.');
+    nav('select');
+    return;
+  }
+  if(q>=bank.length){nav('result');return}
+  const item=bank[q];
+  document.getElementById('quizRoleName').textContent=collab.name;
+  document.getElementById('quizRoleStyle').textContent=collab.style+' · Questions based on this collaborator only';
+  qNum.textContent=q+1;
+  qTotal.textContent=bank.length;
+  qPrompt.textContent=item.prompt;
+  qOptions.innerHTML='';
+  qFeedback.className='feedback hidden';
+  qNext.classList.add('hidden');
+  item.options.forEach((o,i)=>{
+    const b=document.createElement('button');
+    b.className='choice';
+    b.textContent=String.fromCharCode(65+i)+'. '+o;
+    b.onclick=()=>{
+      [...qOptions.children].forEach(x=>x.disabled=true);
+      const ok=i===item.correct;
+      if(ok)score++;
+      b.classList.add(ok?'correct':'wrong');
+      qOptions.children[item.correct].classList.add('correct');
+      qFeedback.classList.toggle('warn',!ok);
+      qFeedback.innerHTML=`<strong>${ok?'✓ Best fit':'Not the strongest fit'}</strong><p>${esc(item.feedback[i])}</p><div>Takeaway: ${esc(item.takeaway)}</div>`;
+      qFeedback.classList.remove('hidden');
+      qNext.textContent=q===bank.length-1?'See My Score →':'Next Question →';
+      qNext.classList.remove('hidden');
+    };
+    qOptions.append(b);
+  });
+}
+qNext.onclick=()=>{q++;renderQuiz()};
+retake.onclick=()=>{q=0;score=0;nav('quiz')};
+function renderResult(){
+  const bank=currentQuiz();
+  const total=bank.length||4;
+  finalScore.textContent=score+'/'+total;
+  scoreMsg.textContent=score===total
+    ? `Strong work. You completed the ${collab?.name||'collaborator'} quiz with clear, useful responses.`
+    : score>=Math.ceil(total/2)
+      ? `Good progress. Review the feedback from your ${collab?.name||'collaborator'} scenarios and try the conversation again if you want more practice.`
+      : `Keep practicing this ${collab?.name||'collaborator'} conversation. Focus on answering directly, adding the right context, and giving a next step.`;
+  if(/^https:\/\//.test(settings.formsUrl||'')){
+    formLink.href=settings.formsUrl;
+    formLink.classList.remove('hidden');
+    formPending.classList.add('hidden');
+  }else{
+    formLink.classList.add('hidden');
+    formPending.classList.remove('hidden');
+  }
+}
+function updateMicEnvironment(){
+  const micBox=document.getElementById('micEnvironment');
+  if(!micBox)return;
+  if(!window.isSecureContext){
+    micBox.className='mic-warning';
+    micBox.innerHTML='<strong>Local preview:</strong> microphone recording is blocked here because this file is opened directly from your computer. It will work on the HTTPS GitHub Pages version.';
+  }else if(!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder==='undefined'){
+    micBox.className='mic-warning';
+    micBox.textContent='This browser does not support microphone recording. Try the latest Chrome or Edge.';
+  }else{
+    micBox.className='mic-ok';
+    micBox.textContent='Microphone available. Your browser will ask for permission the first time you record.';
+  }
+}
+window.addEventListener('pagehide',cleanup);renderCollabs();updateMicEnvironment();
+</script>
+
+</body></html>
